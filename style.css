@@ -1,0 +1,184 @@
+/* Reset & Base Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Playfair Display', serif;
+}
+
+body {
+    background-color: #2c1a11; /* Warna meja kayu gelap */
+    background-image: radial-gradient(#3d2518 20%, transparent 20%),
+                      radial-gradient(#3d2518 20%, transparent 20%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Meja tempat papan game diletakkan */
+.table-surface {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Papan Game Klasik */
+.board {
+    background-color: #f4ebd0; /* Warna kertas linen tua/klasik */
+    border: 12px double #4a1c00; /* Border ganda khas board game */
+    padding: 40px 30px;
+    width: 100%;
+    box-shadow: 0 20px 0px #1a0f0a, 0 30px 20px rgba(0,0,0,0.6);
+    border-radius: 4px;
+    text-align: center;
+    position: relative;
+}
+
+/* Detail Sudut Papan Game Tradisional */
+.board::before {
+    content: "❖";
+    position: absolute;
+    top: 5px;
+    left: 8px;
+    color: #4a1c00;
+    font-size: 18px;
+}
+.board::after {
+    content: "❖";
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    color: #4a1c00;
+    font-size: 18px;
+}
+
+/* Header Papan */
+.board-header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    color: #4a1c00;
+    letter-spacing: 4px;
+    font-weight: 800;
+}
+
+.decoration-line {
+    height: 4px;
+    background: #4a1c00;
+    margin: 10px auto 30px auto;
+    width: 60%;
+    position: relative;
+}
+
+.decoration-line::before, .decoration-line::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    width: 10px;
+    height: 10px;
+    background: #4a1c00;
+    transform: rotate(45deg);
+}
+.decoration-line::before { left: -15px; }
+.decoration-line::after { right: -15px; }
+
+/* Banner Hasil Pertandingan */
+.result-area {
+    background-color: #4a1c00;
+    color: #f4ebd0;
+    padding: 12px;
+    margin-bottom: 40px;
+    border-radius: 2px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.result-area h2 {
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Area Pertandingan (Arena) */
+.arena {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.card-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40%;
+}
+
+.slot-label {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #7a5c43;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+/* Slot Kartu di Atas Papan */
+.display-choice {
+    background-color: #fffdf6;
+    border: 3px solid #4a1c00;
+    width: 100%;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #4a1c00;
+    text-transform: uppercase;
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.15);
+    border-radius: 4px;
+}
+
+.vs {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #a77955;
+    font-style: italic;
+}
+
+/* Tombol / Kartu Tangan Pemain */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.btn-card {
+    flex: 1;
+    background-color: #e2b682;
+    border: 3px solid #4a1c00;
+    color: #4a1c00;
+    padding: 15px 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 0 6px 0px #4a1c00; /* Efek tebal token board game fisik */
+    transition: all 0.1s ease;
+    text-transform: uppercase;
+}
+
+.btn-card:hover {
+    background-color: #ecc799;
+}
+
+/* Efek ketika tombol ditekan fisik ke bawah */
+.btn-card:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0px #4a1c00;
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G.B.K - Klasik Board Game</title>
+    <!-- Mengambil font klasik & retro dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="table-surface">
+        <div class="board">
+            <!-- Header Board -->
+            <div class="board-header">
+                <h1>SUWIT JEPANG</h1>
+                <div class="decoration-line"></div>
+            </div>
+
+            <!-- Area Hasil Pertandingan -->
+            <div class="result-area">
+                <h2 id="hasil">PILIH KARTUMU</h2>
+            </div>
+
+            <!-- Area Arena Papan (Kartu yang bertanding) -->
+            <div class="arena">
+                <div class="card-slot">
+                    <span class="slot-label">PEMAIN</span>
+                    <div id="player" class="display-choice">-</div>
+                </div>
+                <div class="vs">VS</div>
+                <div class="card-slot">
+                    <span class="slot-label">LAWAN</span>
+                    <div id="computer" class="display-choice">-</div>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi (Didesain seperti kartu kayu/kertas tebal) -->
+            <div class="controls">
+                <button class="btn-card" onclick="userState('gunting')">GUNTING</button>
+                <button class="btn-card" onclick="userState('batu')">BATU</button>
+                <button class="btn-card" onclick="userState('kertas')">KERTAS</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./main.js"></script>
+</body>
+</html>
